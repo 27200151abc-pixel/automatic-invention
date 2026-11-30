@@ -57,12 +57,12 @@ function createLearnerHarness() {
 const learner = createLearnerHarness();
 assert.equal(learner.elements.progress.style.width, '0%', 'progress starts at zero');
 assert.equal(learner.progressbar.attributes['aria-valuenow'], '0', 'initial numeric progress is zero');
-assert.equal(learner.progressbar.attributes['aria-valuetext'], '0 من 8', 'initial progress has Arabic value text');
+assert.equal(learner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 0 من 8', 'initial progress clearly describes attempted questions');
 
 learner.elements.answers.children[0].listeners.click();
 assert.equal(learner.elements.progress.style.width, '12.5%', 'progress advances immediately after a correct answer');
 assert.equal(learner.progressbar.attributes['aria-valuenow'], '1', 'correct answer updates numeric progress');
-assert.equal(learner.progressbar.attributes['aria-valuetext'], '1 من 8', 'correct answer updates Arabic progress text');
+assert.equal(learner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 1 من 8', 'correct answer updates attempted-question text');
 assert.equal(learner.elements['score-label'].textContent, 'الإجابات الصحيحة: 1', 'correct answer updates score');
 
 learner.elements.next.listeners.click();
@@ -70,12 +70,12 @@ assert.equal(learner.elements.progress.style.width, '12.5%', 'moving to the next
 learner.elements.answers.children[1].listeners.click();
 assert.equal(learner.elements.progress.style.width, '25%', 'a wrong answer also counts as an attempted question');
 assert.equal(learner.progressbar.attributes['aria-valuenow'], '2', 'wrong answer updates numeric progress');
-assert.equal(learner.progressbar.attributes['aria-valuetext'], '2 من 8', 'wrong answer updates Arabic progress text');
+assert.equal(learner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 2 من 8', 'wrong answer updates attempted-question text');
 assert.equal(learner.elements['score-label'].textContent, 'الإجابات الصحيحة: 1', 'wrong answer does not increase the correct-answer score');
 
 learner.elements.reset.listeners.click();
 assert.equal(learner.elements.progress.style.width, '0%', 'reset clears visual progress');
 assert.equal(learner.progressbar.attributes['aria-valuenow'], '0', 'reset clears numeric progress');
-assert.equal(learner.progressbar.attributes['aria-valuetext'], '0 من 8', 'reset clears Arabic progress text');
+assert.equal(learner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 0 من 8', 'reset clears attempted-question text');
 
 console.log('PASS: answered-question progress updates immediately for correct and incorrect answers, remains stable on Next, exposes Arabic progress text, and resets cleanly');
