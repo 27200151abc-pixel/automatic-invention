@@ -10,4 +10,15 @@ assert.match(html, /role="status"/, 'accessible feedback region');
 assert.match(html, /@media|auto-fit/, 'responsive layout');
 assert.doesNotMatch(html, /<script[^>]+src=/i, 'no external script dependencies');
 assert.doesNotMatch(html, /lisanora/i, 'no Lisanora integration');
-console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, standalone source');
+
+const uptimeWorkflow = fs.readFileSync('.github/workflows/uptime-smoke.yml', 'utf8');
+assert.match(uptimeWorkflow, /name: Report skipped check when SITE_URL is not configured/, 'missing endpoint has an explicit step');
+assert.match(uptimeWorkflow, /::warning title=Uptime check not configured::/, 'missing endpoint emits a visible warning annotation');
+assert.match(uptimeWorkflow, /Uptime smoke check skipped/, 'skipped endpoint check is recorded in the job summary');
+assert.match(uptimeWorkflow, /no HTTP request was made/, 'summary does not imply an endpoint was checked');
+assert.match(uptimeWorkflow, /GITHUB_STEP_SUMMARY/, 'workflow writes an explicit job summary');
+assert.match(uptimeWorkflow, /name: Check deployed endpoint/, 'configured endpoint check remains present');
+assert.match(uptimeWorkflow, /curl --fail --silent --show-error --location/, 'configured endpoint still fails on unsuccessful HTTP responses');
+assert.match(uptimeWorkflow, /Uptime smoke check passed/, 'successful endpoint check has a distinct summary');
+
+console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, standalone source, and explicit uptime skip/pass reporting');
