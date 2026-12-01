@@ -16,8 +16,8 @@ jobs:
           {
             echo "## Uptime smoke check skipped"
             echo ""
-            echo "The repository variable `SITE_URL` is not configured, so no HTTP request was made."
-            echo "Add the published HTTPS URL as `SITE_URL` in Settings → Secrets and variables → Actions → Variables."
+            echo "The repository variable SITE_URL is not configured, so no HTTP request was made."
+            echo "Add the published HTTPS URL as SITE_URL in Settings → Secrets and variables → Actions → Variables."
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Check deployed endpoint
         if: ${{ vars.SITE_URL != '' }}
