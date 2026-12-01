@@ -9,11 +9,24 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Skip if SITE_URL is not configured
+      - name: Report skipped check when SITE_URL is not configured
         if: ${{ vars.SITE_URL == '' }}
-        run: echo "Set repository variable SITE_URL to enable the smoke check."
+        run: |
+          echo "::warning title=Uptime check not configured::Set repository variable SITE_URL to enable the HTTP smoke check."
+          {
+            echo "## Uptime smoke check skipped"
+            echo ""
+            echo "The repository variable `SITE_URL` is not configured, so no HTTP request was made."
+            echo "Add the published HTTPS URL as `SITE_URL` in Settings → Secrets and variables → Actions → Variables."
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Check deployed endpoint
         if: ${{ vars.SITE_URL != '' }}
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-        run: curl --fail --silent --show-error --location --max-time 20 "$SITE_URL" -o /tmp/site.html
+        run: |
+          curl --fail --silent --show-error --location --max-time 20 "$SITE_URL" -o /tmp/site.html
+          {
+            echo "## Uptime smoke check passed"
+            echo ""
+            echo "The configured endpoint returned a successful HTTP response."
+          } >> "$GITHUB_STEP_SUMMARY"
