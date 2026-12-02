@@ -18,7 +18,10 @@ assert.match(uptimeWorkflow, /Uptime smoke check skipped/, 'skipped endpoint che
 assert.match(uptimeWorkflow, /no HTTP request was made/, 'summary does not imply an endpoint was checked');
 assert.match(uptimeWorkflow, /GITHUB_STEP_SUMMARY/, 'workflow writes an explicit job summary');
 assert.match(uptimeWorkflow, /name: Check deployed endpoint/, 'configured endpoint check remains present');
-assert.match(uptimeWorkflow, /curl --fail --silent --show-error --location/, 'configured endpoint still fails on unsuccessful HTTP responses');
+assert.match(uptimeWorkflow, /curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location/, 'endpoint and redirects are restricted to HTTPS');
+assert.match(uptimeWorkflow, /grep --quiet --ignore-case 'VerbaSprout'/, 'successful HTTP response must contain the VerbaSprout page marker');
+assert.match(uptimeWorkflow, /does not contain the VerbaSprout page marker/, 'unexpected page content fails with a clear error');
 assert.match(uptimeWorkflow, /Uptime smoke check passed/, 'successful endpoint check has a distinct summary');
+assert.match(uptimeWorkflow, /containing the VerbaSprout page marker/, 'success summary confirms expected page content');
 
-console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, standalone source, and explicit uptime skip/pass reporting');
+console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, standalone source, and HTTPS/content-verified uptime reporting');
