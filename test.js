@@ -20,7 +20,7 @@ assert.match(uptimeWorkflow, /GITHUB_STEP_SUMMARY/, 'workflow writes an explicit
 assert.match(uptimeWorkflow, /name: Check deployed endpoint/, 'configured endpoint check remains present');
 assert.match(uptimeWorkflow, /curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location/, 'endpoint and redirects are restricted to HTTPS');
 assert.match(uptimeWorkflow, /grep --quiet --ignore-case 'VerbaSprout'/, 'successful HTTP response must contain the VerbaSprout page marker');
-assert.match(uptimeWorkflow, /does not contain the VerbaSprout page marker/, 'unexpected page content fails with a clear error');
+assert.match(uptimeWorkflow, /did not contain the VerbaSprout page marker/, 'unexpected page content fails with a clear error');
 assert.match(uptimeWorkflow, /Uptime smoke check passed/, 'successful endpoint check has a distinct summary');
 assert.match(uptimeWorkflow, /containing the VerbaSprout page marker/, 'success summary confirms expected page content');
 
