@@ -94,6 +94,9 @@ assert.equal(legacyAmbiguous.elements.get('next').disabled, true);
 
 const corruptStates = [
   '{broken json',
+  JSON.stringify(null),
+  JSON.stringify([]),
+  JSON.stringify('not-a-progress-record'),
   JSON.stringify({ version: 1, step: 99, score: 99, answered: true, selectedChoice: 0 }),
   JSON.stringify({ version: 1, step: 1, score: 3, answered: false }),
   JSON.stringify({ version: 2, step: 2, score: 1, answered: false }),
@@ -119,4 +122,4 @@ assert.match(completed.elements.get('lesson-title').textContent, /أحسنت/);
 assert.equal(completed.progressbar.attributes['aria-valuenow'], 8);
 assert.equal(completed.elements.get('next').hidden, true);
 
-console.log('PASS: RTL, 8 A1 steps, versioned progress validation, correct/wrong answer restoration, legacy handling, corruption recovery, completion state, and no double-counting');
+console.log('PASS: RTL, 8 A1 steps, versioned progress validation, correct/wrong answer restoration, legacy handling, null/array/string corruption recovery, completion state, and no double-counting');
