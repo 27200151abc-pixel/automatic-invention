@@ -24,4 +24,6 @@ for (const declaration of [
   assert.ok(forcedColorsBlock[1].includes(declaration), 'forced-colors declaration: ' + declaration);
 }
 
-console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, forced-colors support, standalone source');
+assert.doesNotMatch(forcedColorsBlock[1], /forced-color-adjust\\s*:\\s*none/i, 'do not disable the operating system forced-colors palette');
+
+console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, forced-colors support without overriding system colors, standalone source');
