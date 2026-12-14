@@ -51,7 +51,7 @@ function createLearnerHarness() {
     removeItem(key) { store.delete(key); }
   };
   vm.runInNewContext(inlineScript[1], { document, localStorage, Date, console });
-  return { elements, progressbar };
+  return { elements, progressbar, store };
 }
 
 const learner = createLearnerHarness();
@@ -64,6 +64,10 @@ assert.equal(learner.elements.progress.style.width, '12.5%', 'progress advances 
 assert.equal(learner.progressbar.attributes['aria-valuenow'], '1', 'correct answer updates numeric progress');
 assert.equal(learner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 1 من 8', 'correct answer updates attempted-question text');
 assert.equal(learner.elements['score-label'].textContent, 'الإجابات الصحيحة: 1', 'correct answer updates score');
+const afterCorrectSave = JSON.parse(learner.store.get('verbasprout-progress'));
+assert.equal(afterCorrectSave.step, 0, 'progress save records the current question immediately after a correct answer');
+assert.equal(afterCorrectSave.score, 1, 'progress save records the updated score immediately after a correct answer');
+assert.equal(afterCorrectSave.completed, false, 'progress save does not mark an unfinished lesson complete');
 
 learner.elements.next.listeners.click();
 assert.equal(learner.elements.progress.style.width, '12.5%', 'moving to the next question does not double-count progress');
@@ -72,6 +76,9 @@ assert.equal(learner.elements.progress.style.width, '25%', 'a wrong answer also 
 assert.equal(learner.progressbar.attributes['aria-valuenow'], '2', 'wrong answer updates numeric progress');
 assert.equal(learner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 2 من 8', 'wrong answer updates attempted-question text');
 assert.equal(learner.elements['score-label'].textContent, 'الإجابات الصحيحة: 1', 'wrong answer does not increase the correct-answer score');
+const afterWrongSave = JSON.parse(learner.store.get('verbasprout-progress'));
+assert.equal(afterWrongSave.step, 1, 'progress save records the current question immediately after a wrong answer');
+assert.equal(afterWrongSave.score, 1, 'progress save preserves the correct-answer score after a wrong answer');
 
 learner.elements.reset.listeners.click();
 assert.equal(learner.elements.progress.style.width, '0%', 'reset clears visual progress');
