@@ -10,4 +10,6 @@ assert.match(html, /role="status"/, 'accessible feedback region');
 assert.match(html, /@media|auto-fit/, 'responsive layout');
 assert.doesNotMatch(html, /<script[^>]+src=/i, 'no external script dependencies');
 assert.doesNotMatch(html, /lisanora/i, 'no Lisanora integration');
-console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, standalone source');
+const weeklyReview = fs.readFileSync('scripts/weekly-review.js', 'utf8');
+assert.ok(weeklyReview.includes('- Static test command: \\`npm test\\`'), 'weekly report escapes Markdown code ticks inside its template literal');
+console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, standalone source, weekly report Markdown escaping');
