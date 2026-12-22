@@ -13,3 +13,26 @@ assert.doesNotMatch(html, /lisanora/i, 'no Lisanora integration');
 const weeklyReview = fs.readFileSync('scripts/weekly-review.js', 'utf8');
 assert.ok(weeklyReview.includes('- Static test command: \\`npm test\\`'), 'weekly report escapes Markdown code ticks inside its template literal');
 console.log('PASS: Arabic RTL, local persistence, 8 A1 steps, accessible feedback, responsive layout, standalone source, weekly report Markdown escaping');
+
+const vm = require('node:vm');
+let generatedReport = '';
+let generatedPath = '';
+vm.runInNewContext(weeklyReview, {
+  require(name) {
+    assert.equal(name, 'node:fs', 'weekly review only needs the filesystem module');
+    return {
+      mkdirSync() {},
+      writeFileSync(path, content) {
+        generatedPath = path;
+        generatedReport = content;
+      }
+    };
+  },
+  Date,
+  console: { log() {} }
+});
+assert.equal(generatedPath, 'docs/weekly-review-latest.md', 'weekly review writes the expected report');
+assert.match(generatedReport, /Static test command: `npm test`/, 'generated Markdown contains literal inline code');
+assert.match(generatedReport, /no server sync/i, 'generated report states the local-only persistence limitation');
+console.log('PASS: weekly review source escaping and generated Markdown output');
+
