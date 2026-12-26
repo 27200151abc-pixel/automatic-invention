@@ -33,10 +33,22 @@ if(!data||typeof data!=='object'||Array.isArray(data))return empty;
 if(data.version!==undefined&&data.version!==1)return empty;
 const step=data.step,score=data.score;
 if(!Number.isInteger(step)||step<0||step>lessons.length||!Number.isInteger(score)||score<0||score>lessons.length)return empty;
+if(data.version===1&&(typeof data.completed!=='boolean'||data.completed!==(step===lessons.length)))return empty;
 const state=(answered,selectedChoice)=>({step,score,answered,selectedChoice,updatedAt:typeof data.updatedAt==='string'&&Number.isFinite(Date.parse(data.updatedAt))?data.updatedAt:null});
 if(data.version===undefined){
 if(score>Math.min(step+1,lessons.length))return empty;
 if(step<lessons.length&&score===step+1)return state(true,lessons[step].correct);
+return state(false,null);
+}
+if(step===lessons.length)return state(false,null);
+if(data.answered===true){
+const choice=data.selectedChoice;
+if(!Number.isInteger(choice)||choice<0||choice>=lessons[step].a.length)return empty;
+const correct=choice===lessons[step].correct;
+if(score>(step+(correct?1:0))||score<(correct?1:0))return empty;
+return state(true,choice);
+}
+if(score>step)return empty;
 return state(false,null);
 }
 if(step===lessons.length)return state(false,null);
