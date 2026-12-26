@@ -51,17 +51,6 @@ return state(true,choice);
 if(score>step)return empty;
 return state(false,null);
 }
-if(step===lessons.length)return state(false,null);
-if(data.answered===true){
-const choice=data.selectedChoice;
-if(!Number.isInteger(choice)||choice<0||choice>=lessons[step].a.length)return empty;
-const correct=choice===lessons[step].correct;
-if(score>(step+(correct?1:0))||score<(correct?1:0))return empty;
-return state(true,choice);
-}
-if(score>step)return empty;
-return state(false,null);
-}
 function persist(){const data={version:1,step:index,score,completed:index>=lessons.length,answered,selectedChoice,updatedAt:new Date().toISOString()};try{localStorage.setItem('verbasprout-progress',JSON.stringify(data))}catch{};renderSaved()}
 function renderSaved(){const d=restoreProgress(saved());$('saved').textContent=d.updatedAt?'آخر حفظ: '+new Date(d.updatedAt).toLocaleString('ar')+' — '+(d.step>=lessons.length?'أكملت الدرس':'الخطوة '+(d.step+1)+' من 8')+'، النتيجة '+d.score+'/8':'لم تحفظ أي إجابات بعد.'}
 function render(){answered=false;$('feedback').textContent='';$('next').disabled=true;$('answers').replaceChildren();$('step-label').textContent=index<lessons.length?'الخطوة '+(index+1)+' من '+lessons.length:'اكتمل الدرس';$('score-label').textContent='الإجابات الصحيحة: '+score;$('progress').style.width=(index/lessons.length*100)+'%';document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',index);
