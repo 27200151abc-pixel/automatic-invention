@@ -100,7 +100,10 @@ const corruptStates = [
   JSON.stringify({ version: 1, step: 99, score: 99, answered: true, selectedChoice: 0 }),
   JSON.stringify({ version: 1, step: 1, score: 3, answered: false }),
   JSON.stringify({ version: 2, step: 2, score: 1, answered: false }),
-  JSON.stringify({ version: 1, step: 1, score: 1, answered: true, selectedChoice: 99 })
+  JSON.stringify({ version: 1, step: 1, score: 1, answered: true, selectedChoice: 99 }),
+  JSON.stringify({ version: 1, step: 2, score: 1, answered: false, completed: true }),
+  JSON.stringify({ version: 1, step: 8, score: 6, answered: false, completed: false }),
+  JSON.stringify({ version: 1, step: 2, score: 1, answered: false })
 ];
 for (const value of corruptStates) {
   const app = boot(value);
