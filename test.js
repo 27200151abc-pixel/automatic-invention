@@ -87,4 +87,13 @@ function boot(storage) {
   assert.match(app.elements.question.textContent, /Hello/, 'reset still resets the in-memory lesson');
 }
 
+{
+  const storage = makeStorage({ failGet: true });
+  const app = boot(storage);
+  assert.match(app.elements.saved.textContent, /تعذّر قراءة التقدم/, 'initial read failure is visible');
+  storage.failGet = false;
+  app.elements.answers.children[0].click();
+  assert.match(app.elements.saved.textContent, /آخر حفظ/, 'a successful save clears a recovered startup read warning');
+}
+
 console.log('PASS: RTL shell, 8 A1 items, accessible status, visible storage read/write/delete failures, recovery after a later successful save, and in-memory reset');
