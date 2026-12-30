@@ -86,3 +86,27 @@ assert.equal(learner.progressbar.attributes['aria-valuenow'], '0', 'reset clears
 assert.equal(learner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 0 من 8', 'reset clears attempted-question text');
 
 console.log('PASS: answered-question progress updates immediately for correct and incorrect answers, remains stable on Next, exposes Arabic progress text, and resets cleanly');
+
+const completedLearner = createLearnerHarness();
+const correctAnswers = [0, 0, 1, 1, 0, 1, 2, 1];
+for (let question = 0; question < correctAnswers.length; question++) {
+  completedLearner.elements.answers.children[correctAnswers[question]].listeners.click();
+  assert.equal(
+    completedLearner.progressbar.attributes['aria-valuenow'],
+    String(question + 1),
+    'each answered question advances progress exactly once'
+  );
+  if (question < correctAnswers.length - 1) {
+    completedLearner.elements.next.listeners.click();
+  }
+}
+assert.equal(completedLearner.elements.progress.style.width, '100%', 'answering the final question reaches 100%');
+assert.equal(completedLearner.progressbar.attributes['aria-valuetext'], 'عدد الأسئلة التي تمت محاولة الإجابة عنها: 8 من 8', 'completed progress is announced as eight attempted questions');
+completedLearner.elements.next.listeners.click();
+assert.match(completedLearner.elements['lesson-title'].textContent, /أحسنت/, 'Next after the final answer shows completion');
+const completedSave = JSON.parse(completedLearner.store.get('verbasprout-progress'));
+assert.equal(completedSave.step, 8, 'completed lesson persists the terminal step');
+assert.equal(completedSave.score, 8, 'completed lesson persists the correct-answer score');
+assert.equal(completedSave.completed, true, 'completed lesson is persisted as complete');
+
+console.log('PASS: full eight-question completion reaches 100%, announces 8/8, and persists completion');
